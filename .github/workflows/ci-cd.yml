@@ -48,3 +48,20 @@ jobs:
           context: .
           push: true
           tags: aratiajur/wisecowdevops:${{ github.sha }}
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl set image deployment/wisecow wisecow=aratiajur/wisecowdevops:${GITHUB_SHA}
+          kubectl rollout status deployment/wisecow --timeout=180s
+
+      - name: Verify deployment
+        run: |
+          kubectl get pods
+          kubectl get deployment wisecow
