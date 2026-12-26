@@ -96,6 +96,20 @@ Application health:
 
 The application health checker expects the local HTTPS Ingress port-forward to be running.
 
+## CI/CD Pipeline
+
+GitHub Actions automates the application build and deployment.
+
+1. A push to the main branch triggers the workflow.
+2. Docker image is built and pushed to Docker Hub.
+3. The self-hosted GitHub Actions runner deploys the new image to Kubernetes.
+4. Kubernetes rollout status is checked to verify deployment.
+
+Required GitHub repository secrets:
+
+- DOCKERHUB_USERNAME
+- DOCKERHUB_TOKEN
+
 ## Security
 
 - Application container runs as a non-root user.
