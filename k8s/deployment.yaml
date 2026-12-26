@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: wisecow
-          image: wisecow:1.0
-          imagePullPolicy: IfNotPresent
+          image: aratiajur/wisecowdevops:ea245c3dfd1eaa66a0b37c32140ae9e5ed39a89f
+          imagePullPolicy: Always
           ports:
             - containerPort: 4499
           resources:
